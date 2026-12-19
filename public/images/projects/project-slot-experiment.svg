@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#111923"/>
+  <rect x="28" y="28" width="744" height="444" rx="12" fill="#16202C" stroke="#33475D" stroke-width="2" stroke-dasharray="8 6"/>
+  <path d="M90 210 C210 110 340 280 470 150 C580 70 670 210 710 140" stroke="#38BDF8" stroke-width="2.5" fill="none"/>
+  <path d="M90 230 C230 170 360 110 490 220 C600 290 660 160 710 190" stroke="#34D399" stroke-width="2.5" fill="none"/>
+  <text x="400" y="325" text-anchor="middle" fill="#F1F5F9" font-family="monospace" font-size="18">[SLOT GAMBAR EKSPERIMEN WEB]</text>
+  <text x="400" y="360" text-anchor="middle" fill="#B8C7D9" font-family="sans-serif" font-size="14">Ganti dengan gambar demo eksperimen di public/images/projects/</text>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#111923"/>
+  <rect x="28" y="28" width="744" height="444" rx="12" fill="#16202C" stroke="#33475D" stroke-width="2" stroke-dasharray="8 6"/>
+  <rect x="64" y="72" width="672" height="170" rx="8" fill="#111923" stroke="#5E7896"/>
+  <text x="88" y="114" fill="#34D399" font-family="monospace" font-size="14">daffa@linux:~/dotfiles$ ./install.sh --dry-run</text>
+  <text x="88" y="146" fill="#B8C7D9" font-family="monospace" font-size="13">[symlink] ~/.zshrc -> ~/dotfiles/zsh/zshrc</text>
+  <text x="88" y="172" fill="#B8C7D9" font-family="monospace" font-size="13">[symlink] ~/.config/nvim -> ~/dotfiles/nvim</text>
+  <text x="88" y="198" fill="#38BDF8" font-family="monospace" font-size="13">[status]  siap diisi tangkapan layar terminal asli</text>
+  <text x="400" y="315" text-anchor="middle" fill="#F1F5F9" font-family="monospace" font-size="18">[SLOT GAMBAR PROYEK LINUX TOOLING]</text>
+  <text x="400" y="350" text-anchor="middle" fill="#B8C7D9" font-family="sans-serif" font-size="14">Ganti dengan screenshot setup workstation di public/images/projects/</text>
+</svg>

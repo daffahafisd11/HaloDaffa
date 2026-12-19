@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#0F1217"/>
+  <rect x="28" y="28" width="744" height="444" rx="12" fill="#14171D" stroke="#566378" stroke-width="2"/>
+  <rect x="28" y="28" width="744" height="44" rx="12" fill="#1C212A"/>
+  <circle cx="56" cy="50" r="5" fill="#34D399"/>
+  <text x="76" y="55" fill="#F4F6F8" font-family="monospace" font-size="13">HaloDaffa :: Interactive Portfolio + DEVA</text>
+  <rect x="56" y="102" width="380" height="24" rx="4" fill="#252C37"/>
+  <text x="70" y="119" fill="#34D399" font-family="monospace" font-size="12">Daffa Hafisd Prabowo</text>
+  <rect x="56" y="142" width="420" height="14" rx="3" fill="#252C37"/>
+  <rect x="56" y="168" width="350" height="14" rx="3" fill="#252C37"/>
+  <rect x="56" y="206" width="140" height="36" rx="6" fill="#10B981"/>
+  <rect x="208" y="206" width="155" height="36" rx="6" fill="#1C212A" stroke="#566378"/>
+  <circle cx="615" cy="215" r="88" fill="#1C212A" stroke="#38BDF8" stroke-width="1.5"/>
+  <ellipse cx="615" cy="215" rx="88" ry="26" stroke="#34D399" stroke-width="1.2"/>
+  <ellipse cx="615" cy="215" rx="34" ry="88" stroke="#38BDF8" stroke-width="1.2"/>
+  <path d="M28 388 C180 340 340 430 520 380 C650 345 720 400 772 376 L772 472 L28 472 Z" fill="#34D399" fill-opacity="0.16"/>
+  <rect x="56" y="408" width="240" height="34" rx="6" fill="#1C212A" stroke="#34D399"/>
+  <text x="72" y="430" fill="#F4F6F8" font-family="monospace" font-size="12">visitor@halodaffa:~$ deva hello</text>
+</svg>
