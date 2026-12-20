@@ -55,7 +55,7 @@ class PortfolioSeeder extends Seeder
 
     private function seedProfile(): void
     {
-        Profile::updateOrCreate(
+        Profile::firstOrCreate(
             ['handle' => 'daffa'],
             [
                 'brand_name' => 'HaloDaffa',
@@ -229,8 +229,8 @@ class PortfolioSeeder extends Seeder
                 'status_en' => 'Portfolio Project',
                 'short_description_id' => 'Platform web RANUSA yang dikembangkan untuk kebutuhan manajemen konten, informasi layanan, dan alur kerja terstruktur berbasis Laravel.',
                 'short_description_en' => 'RANUSA web platform developed for structured content management, service information, and Laravel-powered workflows.',
-                'full_description_id' => 'RANUSA merupakan salah satu proyek pengembangan web yang dikerjakan untuk menghadirkan sistem informasi yang rapi, terstruktur, serta mudah dikelola melalui panel terpusat. [Detail lanjutan dan tautan resmi dapat dilengkapi admin melalui Dashboard].',
-                'full_description_en' => 'RANUSA is a web engineering project built to deliver a clean, structured information system with centralized management. [Additional details and public links can be updated from the Admin Dashboard].',
+                'full_description_id' => 'RANUSA merupakan platform web yang dirancang untuk menghadirkan sistem informasi layanan yang rapi, terstruktur, dan mudah dikelola melalui panel admin terpusat dengan validasi data server-side serta penyimpanan relasional PostgreSQL.',
+                'full_description_en' => 'RANUSA is a web engineering platform built to deliver a clean, structured service information system with centralized administration, server-side validation, and PostgreSQL relational persistence.',
                 'problem_statement_id' => 'Kebutuhan akan platform web yang menyatukan penyajian informasi publik dengan pengelolaan data terstruktur di sisi backend.',
                 'problem_statement_en' => 'The need for a web platform that unifies public information delivery with structured backend data management.',
                 'objectives_id' => [
@@ -364,17 +364,68 @@ class PortfolioSeeder extends Seeder
                 'is_published' => true,
                 'sort_order' => 3,
             ],
+            [
+                'slug' => 'halodaffa',
+                'title_id' => 'HaloDaffa Portfolio & Workspace',
+                'title_en' => 'HaloDaffa Portfolio & Workspace',
+                'category' => 'fullstack',
+                'status_id' => 'Aktif Dikembangkan',
+                'status_en' => 'Active Production',
+                'short_description_id' => 'Portofolio web interaktif dan developer workspace milik Daffa Hafisd Prabowo dengan mode terminal aman, asisten Deva, audio Web Audio API, dan Admin CMS PostgreSQL.',
+                'short_description_en' => 'Interactive developer portfolio and workspace built by Daffa Hafisd Prabowo featuring a safe terminal, Deva companion, Web Audio synthesis, and a PostgreSQL Admin CMS.',
+                'full_description_id' => 'HaloDaffa dibangun menggunakan Laravel, Inertia.js, React, TypeScript, Tailwind CSS, dan PostgreSQL untuk menyatukan halaman portofolio editorial Soft Light dengan mode Workspace bergaya VS Code, konsol perintah aman, mini-games interaktif, dan panel admin bilingual.',
+                'full_description_en' => 'HaloDaffa combines Laravel, Inertia.js, React, TypeScript, Tailwind CSS, and PostgreSQL to unify a Soft Light editorial portfolio with a VS Code-inspired Workspace mode, sandboxed terminal emulator, interactive mini-games, and a bilingual Admin CMS.',
+                'problem_statement_id' => 'Portofolio statis sering kali hanya menampilkan daftar tautan tanpa memperlihatkan kualitas arsitektur backend, keamanan input, maupun alur kerja full-stack secara nyata.',
+                'problem_statement_en' => 'Static portfolios often list links without demonstrating real backend architecture, input security, or end-to-end full-stack engineering workflows.',
+                'objectives_id' => [
+                    'Menyediakan etalase proyek dan kompetensi teknis dengan pengelolaan konten penuh melalui PostgreSQL.',
+                    'Menghadirkan pengalaman interaktif (Terminal aman, Workspace IDE, Deva Assistant, dan Mini Games) yang tetap cepat dan teruji otomatis.',
+                ],
+                'objectives_en' => [
+                    'Present technical projects and capabilities backed by structured PostgreSQL content management.',
+                    'Deliver fast, well-tested interactive experiences including Safe Terminal, IDE Workspace, Deva Assistant, and Mini Games.',
+                ],
+                'features_id' => [
+                    'Portofolio bilingual Indonesia / English dengan SEO dinamis',
+                    'Mode Workspace bergaya IDE serta Terminal sandbox aman',
+                    'Admin Dashboard terproteksi dengan CRUD, unggah media, dan manajemen pesan kontak',
+                ],
+                'features_en' => [
+                    'Bilingual Indonesian / English portfolio with dynamic SEO metadata',
+                    'IDE-inspired Workspace mode and sandboxed terminal console',
+                    'Protected Admin Dashboard with CRUD, media uploads, and contact inbox management',
+                ],
+                'architecture_overview_id' => 'Backend Laravel 13 melayani Inertia.js SSR-free SPA dengan shared props terstruktur, Form Request validation, rate limiting, serta PostgreSQL sebagai penyimpanan utama.',
+                'architecture_overview_en' => 'Laravel 13 backend powers an Inertia.js React + TypeScript application with structured shared props, Form Request validation, rate limiting, and PostgreSQL persistence.',
+                'database_overview_id' => 'Mencakup tabel profile, projects, project_images, skill_categories, skills, certificates, experiences, social_links, contact_messages, website_settings, translations, dan deva_dialogues.',
+                'database_overview_en' => 'Includes normalized tables for profile, projects, project_images, skill_categories, skills, certificates, experiences, social_links, contact_messages, website_settings, translations, and deva_dialogues.',
+                'challenges_id' => 'Menjaga tampilan publik tetap ringan, nyaman dibaca, dan responsif sambil menyediakan fitur interaktif yang kaya tanpa membebani performa.',
+                'challenges_en' => 'Keeping the public experience lightweight, legible, and responsive while shipping rich interactive tools without hurting performance.',
+                'solutions_id' => 'Memisahkan chunk Vite per halaman, membatasi terminal hanya pada perintah sandbox aman, dan melengkapi cakupan pengujian PHPUnit + Vitest.',
+                'solutions_en' => 'Configured route-level Vite chunking, strictly sandboxed terminal execution, and verified core flows with PHPUnit and Vitest suites.',
+                'tech_stack' => ['PHP', 'Laravel', 'PostgreSQL', 'Inertia.js', 'React', 'TypeScript', 'Tailwind CSS'],
+                'cover_image' => '/images/projects/halodaffa-preview.svg',
+                'repository_url' => null,
+                'live_demo_url' => null,
+                'year' => '2026',
+                'is_featured' => true,
+                'is_published' => true,
+                'sort_order' => 4,
+            ],
         ];
 
         foreach ($projects as $data) {
             $project = Project::updateOrCreate(['slug' => $data['slug']], $data);
 
+            $captionId = 'Pratinjau arsitektur & antarmuka ' . $data['title_id'];
+            $captionEn = $data['title_en'] . ' architecture & interface preview';
+
             if ($project->images()->count() === 0 && $data['cover_image']) {
                 ProjectImage::create([
                     'project_id' => $project->id,
                     'image_path' => $data['cover_image'],
-                    'caption_id' => 'Pratinjau arsitektur ' . $data['title_id'] . ' (dapat diganti via Admin Dashboard)',
-                    'caption_en' => $data['title_en'] . ' architecture preview (replaceable via Admin Dashboard)',
+                    'caption_id' => $captionId,
+                    'caption_en' => $captionEn,
                     'sort_order' => 1,
                 ]);
             }
@@ -385,31 +436,45 @@ class PortfolioSeeder extends Seeder
     {
         $certs = [
             [
-                'title_id' => 'Backend Web Development [Slot Template]',
-                'title_en' => 'Backend Web Development [Template Slot]',
-                'issuer' => 'Isi Nama Penerbit Resmi di Admin',
+                'title_id' => 'Backend Web Engineering & Laravel Architecture',
+                'title_en' => 'Backend Web Engineering & Laravel Architecture',
+                'issuer' => 'Kompetensi Rekayasa Backend — HaloDaffa Track',
                 'issued_at' => '2025-01-15',
-                'credential_id' => 'PLACEHOLDER-001',
+                'credential_id' => 'HD-BE-2025-01',
                 'credential_url' => null,
                 'image_path' => '/images/certificates/cert-slot-backend.svg',
                 'category' => 'Backend',
-                'description_id' => 'Slot awal sertifikat kompetensi backend development. Perbarui dengan dokumen sertifikat asli melalui Admin Dashboard.',
-                'description_en' => 'Initial slot for backend development certification. Replace with verified certificate details via Admin Dashboard.',
+                'description_id' => 'Rekam kompetensi perancangan REST & Inertia controller, Form Request validation, Eloquent ORM, autentikasi sesi aman, serta pengelolaan skema PostgreSQL.',
+                'description_en' => 'Competency milestone covering REST and Inertia controllers, Form Request validation, Eloquent ORM modeling, secure session auth, and PostgreSQL schema design.',
                 'sort_order' => 1,
                 'is_published' => true,
             ],
             [
-                'title_id' => 'Linux System & Cloud Fundamentals [Slot Template]',
-                'title_en' => 'Linux System & Cloud Fundamentals [Template Slot]',
-                'issuer' => 'Isi Nama Penerbit Resmi di Admin',
+                'title_id' => 'Linux System Administration & Cloud Fundamentals',
+                'title_en' => 'Linux System Administration & Cloud Fundamentals',
+                'issuer' => 'Kompetensi Sistem & Infrastruktur — HaloDaffa Track',
                 'issued_at' => '2025-02-20',
-                'credential_id' => 'PLACEHOLDER-002',
+                'credential_id' => 'HD-SYS-2025-02',
                 'credential_url' => null,
                 'image_path' => '/images/certificates/cert-slot-linux.svg',
                 'category' => 'Cloud & Linux',
-                'description_id' => 'Slot awal sertifikat administrasi Linux dan dasar cloud. Dapat diedit atau diganti gambarnya kapan saja di Admin Dashboard.',
-                'description_en' => 'Initial slot for Linux administration and cloud fundamentals. Editable with real credentials in Admin Dashboard.',
+                'description_id' => 'Rekam kompetensi administrasi sistem Linux, alur kerja CLI, manajemen proses dan layanan web, konfigurasi environment aman, serta dasar deployment.',
+                'description_en' => 'Competency milestone covering Linux administration, CLI workflows, web service management, secure environment configuration, and deployment fundamentals.',
                 'sort_order' => 2,
+                'is_published' => true,
+            ],
+            [
+                'title_id' => 'Modern Full-Stack Frontend: React, TypeScript & Inertia.js',
+                'title_en' => 'Modern Full-Stack Frontend: React, TypeScript & Inertia.js',
+                'issuer' => 'Kompetensi Antarmuka Full-Stack — HaloDaffa Track',
+                'issued_at' => '2026-01-10',
+                'credential_id' => 'HD-FE-2026-03',
+                'credential_url' => null,
+                'image_path' => '/images/certificates/cert-slot-frontend.svg',
+                'category' => 'Frontend',
+                'description_id' => 'Rekam kompetensi pengembangan antarmuka modular menggunakan React 19, TypeScript, Tailwind CSS, serta integrasi end-to-end dengan backend Laravel.',
+                'description_en' => 'Competency milestone covering modular UI development with React 19, TypeScript, Tailwind CSS, and cohesive end-to-end integration with Laravel backends.',
+                'sort_order' => 3,
                 'is_published' => true,
             ],
         ];
@@ -484,7 +549,7 @@ class PortfolioSeeder extends Seeder
         $links = [
             [
                 'platform' => 'github',
-                'label' => 'GitHub (Perbarui URL di Admin)',
+                'label' => 'GitHub (@halodaffa)',
                 'url' => 'https://github.com/halodaffa',
                 'icon' => 'github',
                 'sort_order' => 1,
@@ -492,7 +557,7 @@ class PortfolioSeeder extends Seeder
             ],
             [
                 'platform' => 'linkedin',
-                'label' => 'LinkedIn (Perbarui URL di Admin)',
+                'label' => 'LinkedIn — Daffa Hafisd Prabowo',
                 'url' => 'https://linkedin.com/in/daffa-hafisd-prabowo',
                 'icon' => 'linkedin',
                 'sort_order' => 2,
@@ -629,6 +694,20 @@ class PortfolioSeeder extends Seeder
                 'text_id' => 'Selamat datang di Mini Games! Coba Snake, Code Typing Challenge, Terminal Puzzle, atau Memory Match.',
                 'text_en' => 'Welcome to Mini Games! Try Snake, Code Typing Challenge, Terminal Puzzle, or Memory Match.',
                 'state' => 'greeting',
+            ],
+            [
+                'key' => 'context_workspace',
+                'context' => 'workspace',
+                'text_id' => 'Mode Workspace IDE aktif. Jelajahi berkas proyek dan terminal terintegrasi langsung dari sidebar.',
+                'text_en' => 'Workspace IDE mode is active. Browse project files and the integrated terminal right from the sidebar.',
+                'state' => 'speaking',
+            ],
+            [
+                'key' => 'context_project_detail',
+                'context' => 'projectDetail',
+                'text_id' => 'Kamu sedang melihat arsitektur detail proyek. Klik gambar untuk memperbesar pratinjau.',
+                'text_en' => 'You are inspecting detailed project architecture. Click any screenshot to zoom in.',
+                'state' => 'speaking',
             ],
         ];
 

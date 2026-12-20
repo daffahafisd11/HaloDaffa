@@ -158,17 +158,17 @@
 
 @keyframes halodaffa-number-fall {
     0% {
-        transform: translate3d(0, -10vh, 0);
+        transform: translate3d(0, -14vh, 0);
         opacity: 0;
     }
-    10% {
-        opacity: var(--fall-opacity, 0.34);
+    12% {
+        opacity: var(--fall-opacity, 0.16);
     }
-    85% {
-        opacity: var(--fall-opacity, 0.3);
+    82% {
+        opacity: var(--fall-opacity, 0.14);
     }
     100% {
-        transform: translate3d(var(--fall-drift, 10px), 112vh, 0);
+        transform: translate3d(var(--fall-drift, 10px), 114vh, 0);
         opacity: 0;
     }
 }

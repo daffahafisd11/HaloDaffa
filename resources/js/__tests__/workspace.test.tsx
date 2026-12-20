@@ -22,7 +22,7 @@ describe('Portfolio vs VS Code-Inspired Workspace Separation', () => {
         expect(screen.getByRole('navigation', { name: 'Primary navigation' })).toBeInTheDocument();
         expect(screen.queryByLabelText('Workspace activity bar')).not.toBeInTheDocument();
         expect(screen.getAllByRole('link', { name: /Workspace/i }).length).toBeGreaterThanOrEqual(1);
-        expect(container.querySelectorAll('.floating-number-token').length).toBe(16);
+        expect(container.querySelectorAll('.floating-number-token').length).toBe(24);
     });
 
     it('renders VS Code-inspired Workspace on /workspace with Explorer, Tabs, Breadcrumbs, Integrated Terminal, and Status Bar', () => {
