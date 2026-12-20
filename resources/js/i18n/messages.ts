@@ -294,7 +294,7 @@ export const TRANSLATIONS: Record<AppLocale, DictionarySchema> = {
             backToProjects: 'Kembali ke Daftar Proyek',
             viewAll: 'Lihat semua',
             viewDetail: 'Lihat detail',
-            placeholderNotice: 'Dapat diperbarui melalui Admin Dashboard',
+            placeholderNotice: '',
             replayIntro: 'Ulangi Intro',
         },
         home: {
@@ -360,7 +360,7 @@ export const TRANSLATIONS: Record<AppLocale, DictionarySchema> = {
                 solutions: 'Solusi',
                 repository: 'Repositori GitHub',
                 liveDemo: 'Demo Langsung',
-                notAvailable: 'Belum dipublikasikan (dapat diatur di Admin)',
+                notAvailable: 'Belum dipublikasikan',
             },
         },
         certificates: {
