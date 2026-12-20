@@ -338,7 +338,7 @@ export const TRANSLATIONS: Record<AppLocale, DictionarySchema> = {
         projects: {
             eyebrow: 'Portofolio Proyek',
             title: 'Proyek Perangkat Lunak',
-            subtitle: 'Proyek pilihan termasuk RANUSA, Kampung Trimulyo, dan Perpus Pintar.',
+            subtitle: 'Proyek pilihan termasuk RANUSA, Kampung Trimulyo, dan Tuklife Semarang.',
             categories: {
                 all: 'Semua',
                 fullstack: 'Full-Stack',
@@ -637,7 +637,7 @@ export const TRANSLATIONS: Record<AppLocale, DictionarySchema> = {
         projects: {
             eyebrow: 'Portfolio',
             title: 'Software Projects',
-            subtitle: 'Featured work including RANUSA, Kampung Trimulyo, and Perpus Pintar.',
+            subtitle: 'Featured work including RANUSA, Kampung Trimulyo, and Tuklife Semarang.',
             categories: {
                 all: 'All',
                 fullstack: 'Full-Stack',
@@ -659,7 +659,7 @@ export const TRANSLATIONS: Record<AppLocale, DictionarySchema> = {
                 solutions: 'Solutions',
                 repository: 'GitHub Repository',
                 liveDemo: 'Live Demo',
-                notAvailable: 'Not published yet (configurable in Admin)',
+                notAvailable: 'Not published yet',
             },
         },
         certificates: {

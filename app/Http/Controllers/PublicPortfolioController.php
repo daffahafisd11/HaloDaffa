@@ -256,8 +256,8 @@ class PublicPortfolioController extends Controller
             'projects' => [
                 'title' => ($locale === 'en' ? 'Projects' : 'Proyek').' — HaloDaffa | Daffa Hafisd Prabowo',
                 'description' => $locale === 'en'
-                    ? 'Selected software engineering projects including RANUSA, Kampung Trimulyo, and Perpus Pintar.'
-                    : 'Kumpulan proyek rekayasa perangkat lunak termasuk RANUSA, Kampung Trimulyo, dan Perpus Pintar.',
+                    ? 'Selected software engineering projects including RANUSA, Kampung Trimulyo, and Tuklife Semarang.'
+                    : 'Kumpulan proyek rekayasa perangkat lunak termasuk RANUSA, Kampung Trimulyo, dan Tuklife Semarang.',
                 'canonical' => url('/projects'),
             ],
             'certificates' => [

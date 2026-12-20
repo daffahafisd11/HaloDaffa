@@ -285,7 +285,7 @@ export default function Home({
                     </div>
                 </motion.section>
 
-                {/* 4. Selected Projects (RANUSA, Kampung Trimulyo, Perpus Pintar) */}
+                {/* 4. Selected Projects */}
                 <motion.section
                     initial={{ opacity: 0, y: 18 }}
                     whileInView={{ opacity: 1, y: 0 }}

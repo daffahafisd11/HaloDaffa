@@ -48,6 +48,7 @@ export function AudioControls() {
                 type="button"
                 onClick={toggleEnabled}
                 aria-label={prefs.enabled ? dict.audio.soundOff : dict.audio.soundOn}
+                title={prefs.enabled ? dict.audio.soundOn : dict.audio.soundOff}
                 aria-pressed={prefs.enabled}
                 className="inline-flex h-9 w-9 items-center justify-center gap-1.5 rounded-lg text-xs font-medium transition-colors sm:h-10 sm:w-auto sm:min-w-10 sm:px-2.5"
                 style={{
@@ -56,7 +57,7 @@ export function AudioControls() {
                 }}
             >
                 {prefs.enabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
-                <span className="sr-only xl:not-sr-only">
+                <span className="sr-only 2xl:not-sr-only">
                     {prefs.enabled ? dict.audio.soundOn : dict.audio.soundOff}
                 </span>
             </button>

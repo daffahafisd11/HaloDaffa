@@ -14,6 +14,7 @@ use App\Models\SocialLink;
 use App\Models\Translation;
 use App\Models\WebsiteSetting;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -25,6 +26,9 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        if (app()->isProduction() || str_starts_with((string) config('app.url'), 'https://')) {
+            URL::forceScheme('https');
+        }
         $flushSharedCache = static function (): void {
             Cache::forget('halodaffa.shared_site_data.public');
             Cache::forget('halodaffa.shared_site_data.admin');

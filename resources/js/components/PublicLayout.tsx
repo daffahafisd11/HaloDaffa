@@ -125,7 +125,7 @@ function LayoutShell({ children }: { children: React.ReactNode }) {
                             <span className="truncate text-sm font-bold tracking-tight" style={{ color: 'var(--text-primary)' }}>
                                 HaloDaffa
                             </span>
-                            <span className="hidden truncate text-[11px] sm:block lg:hidden xl:block" style={{ color: 'var(--text-secondary)' }}>
+                            <span className="hidden truncate text-[11px] sm:block lg:hidden 2xl:block" style={{ color: 'var(--text-secondary)' }}>
                                 Daffa Hafisd Prabowo
                             </span>
                         </span>
@@ -140,7 +140,7 @@ function LayoutShell({ children }: { children: React.ReactNode }) {
                                     href={item.href}
                                     onClick={() => playSound('navigate')}
                                     aria-current={active ? 'page' : undefined}
-                                    className="relative inline-flex h-10 items-center whitespace-nowrap rounded-lg px-2 text-xs font-medium transition-colors xl:px-3 xl:text-[13px]"
+                                    className="relative inline-flex h-10 items-center whitespace-nowrap rounded-lg px-2 text-xs font-medium transition-colors xl:px-2.5 2xl:px-3 xl:text-[13px]"
                                     style={{
                                         color: active ? 'var(--accent)' : 'var(--text-secondary)',
                                     }}
@@ -219,7 +219,7 @@ function LayoutShell({ children }: { children: React.ReactNode }) {
                             onClick={() => playSound('navigate')}
                             aria-label={dict.nav.games}
                             title={dict.nav.games}
-                            className="hidden h-10 items-center gap-1.5 rounded-lg px-2 text-xs font-semibold transition-colors lg:inline-flex xl:px-3"
+                            className="hidden h-10 items-center gap-1.5 rounded-lg px-2 text-xs font-semibold transition-colors lg:inline-flex xl:px-2.5 2xl:px-3"
                             style={{
                                 backgroundColor: isActiveLink('/games') ? 'var(--accent-muted)' : 'var(--bg-panel)',
                                 color: isActiveLink('/games') ? 'var(--accent)' : 'var(--text-primary)',
@@ -234,7 +234,7 @@ function LayoutShell({ children }: { children: React.ReactNode }) {
                             onClick={() => playSound('terminalExec')}
                             aria-label={dict.nav.terminal}
                             title={dict.nav.terminal}
-                            className="hidden h-10 items-center gap-1.5 rounded-lg px-2 font-mono text-xs font-semibold transition-colors lg:inline-flex xl:px-3"
+                            className="hidden h-10 items-center gap-1.5 rounded-lg px-2 font-mono text-xs font-semibold transition-colors lg:inline-flex xl:px-2.5 2xl:px-3"
                             style={{
                                 backgroundColor: isActiveLink('/terminal') ? 'var(--accent-solid)' : 'var(--bg-panel)',
                                 color: isActiveLink('/terminal') ? 'var(--accent-solid-ink)' : 'var(--text-primary)',
@@ -374,7 +374,7 @@ function LayoutShell({ children }: { children: React.ReactNode }) {
                         </div>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-4 text-xs">
+                    <div className="flex flex-wrap items-center gap-4 text-xs lg:pr-44">
                         <Link
                             href="/projects"
                             onClick={() => playSound('navigate')}

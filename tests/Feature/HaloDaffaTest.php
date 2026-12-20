@@ -167,6 +167,22 @@ class HaloDaffaTest extends TestCase
 
         $response->assertHeader('X-Content-Type-Options', 'nosniff')
             ->assertHeader('X-Frame-Options', 'SAMEORIGIN')
-            ->assertHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+            ->assertHeader('Referrer-Policy', 'strict-origin-when-cross-origin')
+            ->assertHeader('X-LiteSpeed-Cache-Control', 'no-cache');
+    }
+
+    public function test_trusted_proxy_generates_https_canonical_and_hsts_header(): void
+    {
+        $response = $this->withHeaders([
+            'X-Forwarded-Proto' => 'https',
+            'X-Forwarded-Host' => 'halodaffa.my.id',
+            'X-Forwarded-Port' => '443',
+        ])->get('https://halodaffa.my.id/projects');
+
+        $response->assertStatus(200)
+            ->assertHeader('Strict-Transport-Security')
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('seo.canonical', 'https://halodaffa.my.id/projects')
+            );
     }
 }

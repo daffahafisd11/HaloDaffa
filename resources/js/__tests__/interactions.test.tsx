@@ -213,4 +213,56 @@ describe('Games, Contact & About JSON Viewer', () => {
         expect(screen.queryByRole('heading', { name: /Fitur Utama/i })).not.toBeInTheDocument();
         expect(screen.queryByRole('heading', { name: /Latar Masalah/i })).not.toBeInTheDocument();
     });
+
+    it('renders clean English unavailable notice without admin placeholder hint', () => {
+        setMockInertiaContext({ locale: 'en', url: '/projects/quick' });
+
+        render(
+            <AudioProvider>
+                <DevaProvider currentPathOverride="/projects/quick">
+                    <ProjectDetail
+                        seo={{ title: 'Quick', description: 'Quick', canonical: 'https://halodaffa.my.id/projects/quick' }}
+                        project={{
+                            id: 100,
+                            slug: 'quick',
+                            title_id: 'Proyek',
+                            title_en: 'Project',
+                            category: 'backend',
+                            status_id: 'Aktif',
+                            status_en: 'Active',
+                            short_description_id: 'Ringkas',
+                            short_description_en: 'Brief',
+                            full_description_id: 'Detail',
+                            full_description_en: 'Background',
+                            problem_statement_id: '',
+                            problem_statement_en: '',
+                            objectives_id: [],
+                            objectives_en: [],
+                            features_id: [],
+                            features_en: [],
+                            architecture_overview_id: '',
+                            architecture_overview_en: '',
+                            database_overview_id: null,
+                            database_overview_en: null,
+                            challenges_id: null,
+                            challenges_en: null,
+                            solutions_id: null,
+                            solutions_en: null,
+                            tech_stack: [],
+                            cover_image: null,
+                            repository_url: null,
+                            live_demo_url: null,
+                            year: '2026',
+                            is_featured: false,
+                            is_published: true,
+                            sort_order: 1,
+                        }}
+                    />
+                </DevaProvider>
+            </AudioProvider>
+        );
+
+        expect(screen.getAllByText('Not published yet').length).toBe(2);
+        expect(screen.queryByText(/configurable in Admin/i)).not.toBeInTheDocument();
+    });
 });

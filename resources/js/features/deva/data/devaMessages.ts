@@ -24,13 +24,13 @@ export const DEVA_BILINGUAL_COPY = {
         unknownQuery: 'Aku menggunakan panduan terprogram untuk membantumu menjelajah. Coba sebutkan: proyek, teknologi, tentang Daffa, sertifikat, pengalaman, workspace, terminal, games, atau kontak.',
         unknownTerminalCmd: 'Perintah Deva tidak dikenali. Ketik "deva help" untuk melihat daftar perintah.',
         terminalHello: 'Halo! Aku Deva. Ada yang bisa kubantu?',
-        terminalProjects: 'Yuk lihat proyek-proyek Daffa termasuk RANUSA, Kampung Trimulyo, dan Perpus Pintar!',
+        terminalProjects: 'Yuk lihat proyek-proyek Daffa termasuk RANUSA, Kampung Trimulyo, dan Tuklife Semarang!',
         terminalGuide: 'Ketik help untuk daftar perintah aman, atau jalankan deva projects / deva tour.',
         contextual: {
             home: 'Ini beranda HaloDaffa milik Daffa Hafisd Prabowo. Kamu bisa mulai dari Projects, mengenal Daffa di About, atau mencoba Workspace interaktif.',
             about: 'Di halaman About ini kamu dapat membaca latar belakang Daffa, pola pikir backend engineering, serta struktur profil JSON dari PostgreSQL.',
             skills: 'Bagian Skills merangkum keahlian backend Laravel, PostgreSQL, frontend React/TypeScript, dan tooling workflow Daffa.',
-            projects: 'Kamu sedang berada di bagian Projects. Pilih salah satu project seperti RANUSA, Kampung Trimulyo, atau Perpus Pintar untuk melihat detail teknologi, fitur, dan proses pengembangannya.',
+            projects: 'Kamu sedang berada di bagian Projects. Pilih salah satu project seperti RANUSA, Kampung Trimulyo, atau Tuklife Semarang untuk melihat detail teknologi, fitur, dan proses pengembangannya.',
             projectDetail: 'Kamu sedang membaca studi kasus lengkap proyek ini beserta arsitektur dan solusinya. Klik gambar tangkapan layar untuk memperbesar.',
             certificates: 'Semua sertifikat Daffa tersedia di halaman ini. Gunakan filter kategori atau klik gambar untuk melihat pratinjau penuh.',
             experience: 'Lini masa Experience mendokumentasikan pengalaman proyek, tanggung jawab teknis, dan kontribusi nyata Daffa.',
@@ -55,7 +55,7 @@ export const DEVA_BILINGUAL_COPY = {
             {
                 dest: 'projects' as PortfolioDestination,
                 section: 'projects-list',
-                text: 'Saran panduan: lihat daftar proyek utama seperti RANUSA, Kampung Trimulyo, dan Perpus Pintar di halaman Projects.',
+                text: 'Saran panduan: lihat daftar proyek utama seperti RANUSA, Kampung Trimulyo, dan Tuklife Semarang di halaman Projects.',
             },
             {
                 dest: 'skills' as PortfolioDestination,
@@ -98,13 +98,13 @@ export const DEVA_BILINGUAL_COPY = {
         unknownQuery: 'I follow rule-based portfolio guidance. Try asking about: projects, tech stack, about Daffa, certificates, experience, workspace, terminal, games, or contact.',
         unknownTerminalCmd: 'Unknown Deva command. Type "deva help" to inspect available commands.',
         terminalHello: 'Hello! I am Deva. How can I help you navigate?',
-        terminalProjects: 'Let us inspect Daffa\'s projects including RANUSA, Kampung Trimulyo, and Perpus Pintar!',
+        terminalProjects: 'Let us inspect Daffa\'s projects including RANUSA, Kampung Trimulyo, and Tuklife Semarang!',
         terminalGuide: 'Type help for safe terminal commands, or run deva projects / deva tour.',
         contextual: {
             home: 'Welcome to HaloDaffa by Daffa Hafisd Prabowo. Start with Projects, read About Daffa, or explore the interactive Workspace.',
             about: 'Read Daffa\'s background, backend engineering mindset, and structured PostgreSQL JSON profile here.',
             skills: 'Skills organizes Daffa\'s Laravel backend, PostgreSQL, React/TypeScript frontend, and workflow tools.',
-            projects: 'You are in Projects. Select RANUSA, Kampung Trimulyo, or Perpus Pintar to inspect architecture, features, and solutions.',
+            projects: 'You are in Projects. Select RANUSA, Kampung Trimulyo, or Tuklife Semarang to inspect architecture, features, and solutions.',
             projectDetail: 'You are viewing a complete case study with architecture and technical stack. Click any image to enlarge.',
             certificates: 'Browse Daffa\'s certificates by category and click any image to inspect a full preview.',
             experience: 'Experience documents Daffa\'s real development timeline, responsibilities, and applied technologies.',
@@ -129,7 +129,7 @@ export const DEVA_BILINGUAL_COPY = {
             {
                 dest: 'projects' as PortfolioDestination,
                 section: 'projects-list',
-                text: 'Next step: inspect RANUSA, Kampung Trimulyo, and Perpus Pintar on the Projects page.',
+                text: 'Next step: inspect RANUSA, Kampung Trimulyo, and Tuklife Semarang on the Projects page.',
             },
             {
                 dest: 'skills' as PortfolioDestination,
@@ -170,8 +170,8 @@ export const DEVA_TOUR_STEPS: DevaTourStep[] = [
         sectionId: 'projects-list',
         titleId: '1. Proyek Pilihan',
         titleEn: '1. Selected Projects',
-        narrationId: 'Ini proyek yang dikerjakan Daffa termasuk RANUSA, Kampung Trimulyo, dan Perpus Pintar.',
-        narrationEn: 'Explore Daffa\'s projects including RANUSA, Kampung Trimulyo, and Perpus Pintar.',
+        narrationId: 'Ini proyek yang dikerjakan Daffa termasuk RANUSA, Kampung Trimulyo, dan Tuklife Semarang.',
+        narrationEn: 'Explore Daffa\'s projects including RANUSA, Kampung Trimulyo, and Tuklife Semarang.',
     },
     {
         destination: 'workspace',
@@ -269,11 +269,11 @@ export const DEVA_INTENT_RULES: DevaIntentRule[] = [
     },
     {
         id: 'project-tech',
-        keywords: ['teknologi project', 'project tech', 'tech stack', 'arsitektur', 'ranusa', 'trimulyo', 'perpus'],
+        keywords: ['teknologi project', 'project tech', 'tech stack', 'arsitektur', 'ranusa', 'trimulyo', 'tuklife'],
         destination: 'projects',
         sectionId: 'projects-list',
-        replyId: 'Proyek Daffa (seperti RANUSA, Kampung Trimulyo, dan Perpus Pintar) dibangun terutama memakai Laravel, PHP, PostgreSQL, React, TypeScript, dan Tailwind CSS. Pilih proyek untuk melihat arsitekturnya!',
-        replyEn: 'Daffa\'s projects (RANUSA, Kampung Trimulyo, Perpus Pintar) primarily use Laravel, PHP, PostgreSQL, React, TypeScript, and Tailwind CSS. Pick any project to see its architecture!',
+        replyId: 'Proyek Daffa (seperti RANUSA, Kampung Trimulyo, dan Tuklife Semarang) dibangun terutama memakai Laravel, PHP, PostgreSQL, React, TypeScript, dan Tailwind CSS. Pilih proyek untuk melihat arsitekturnya!',
+        replyEn: 'Daffa\'s projects (RANUSA, Kampung Trimulyo, Tuklife Semarang) primarily use Laravel, PHP, PostgreSQL, React, TypeScript, and Tailwind CSS. Pick any project to see its architecture!',
         resultingState: 'guiding',
     },
     {
@@ -374,8 +374,8 @@ export const DEVA_INTENT_RULES: DevaIntentRule[] = [
     {
         id: 'structure',
         keywords: ['struktur', 'structure', 'website', 'menu', 'halaman', 'bingung', 'confused', 'help', 'bantuan', 'tolong', 'fitur', 'panduan', 'guide'],
-        replyId: 'Struktur HaloDaffa terdiri dari: Beranda, Tentang (profil & JSON), Keahlian, Proyek (RANUSA, Kampung Trimulyo, Perpus Pintar), Sertifikat, Pengalaman, Kontak, plus Developer Workspace, Terminal, dan Mini Games. Mau kuantar ke salah satunya?',
-        replyEn: 'HaloDaffa is structured into: Home, About (profile & JSON), Skills, Projects (RANUSA, Kampung Trimulyo, Perpus Pintar), Certificates, Experience, Contact, plus Developer Workspace, Terminal, and Mini Games. Where would you like to go?',
+        replyId: 'Struktur HaloDaffa terdiri dari: Beranda, Tentang (profil & JSON), Keahlian, Proyek (RANUSA, Kampung Trimulyo, Tuklife Semarang), Sertifikat, Pengalaman, Kontak, plus Developer Workspace, Terminal, dan Mini Games. Mau kuantar ke salah satunya?',
+        replyEn: 'HaloDaffa is structured into: Home, About (profile & JSON), Skills, Projects (RANUSA, Kampung Trimulyo, Tuklife Semarang), Certificates, Experience, Contact, plus Developer Workspace, Terminal, and Mini Games. Where would you like to go?',
         resultingState: 'guiding',
     },
 ];
