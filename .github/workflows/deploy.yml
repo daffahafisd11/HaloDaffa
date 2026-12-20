@@ -1,0 +1,52 @@
+name: Deploy HaloDaffa
+
+on:
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: halodaffa-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Deploy to HP Server
+    runs-on: [self-hosted, Linux, X64]
+
+    steps:
+      - name: Deploy Laravel application
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          cd /var/www/halodaffa
+
+          echo "Pulling latest code..."
+          git pull --ff-only origin main
+
+          echo "Installing PHP dependencies..."
+          composer install --no-dev --prefer-dist --optimize-autoloader --no-interaction
+
+          echo "Loading Node.js..."
+          export NVM_DIR="/home/daffa/.nvm"
+          source "$NVM_DIR/nvm.sh"
+
+          echo "Building frontend..."
+          npm ci
+          npm run build
+
+          echo "Running database migrations..."
+          php artisan migrate --force
+
+          echo "Optimizing Laravel..."
+          php artisan optimize:clear
+          php artisan optimize
+
+          echo "Checking website..."
+          curl -fsS https://halodaffa.my.id > /dev/null
+
+          echo "Deployment successful!"
