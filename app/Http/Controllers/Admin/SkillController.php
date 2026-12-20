@@ -28,15 +28,29 @@ class SkillController extends Controller
 
     public function storeCategory(Request $request): RedirectResponse
     {
+        $rawSlug = trim((string) $request->input('slug', ''));
+        $normalizedSlug = Str::slug($rawSlug !== '' ? $rawSlug : (string) $request->input('name_en', ''));
+        if ($rawSlug === '') {
+            if ($normalizedSlug === '') {
+                $normalizedSlug = 'category-'.Str::lower(Str::random(5));
+            }
+            $base = $normalizedSlug;
+            $suffix = 2;
+            while (SkillCategory::where('slug', $normalizedSlug)->exists()) {
+                $normalizedSlug = "{$base}-{$suffix}";
+                $suffix++;
+            }
+        }
+        $request->merge(['slug' => $normalizedSlug]);
+
         $validated = $request->validate([
             'name_id' => ['required', 'string', 'max:120'],
             'name_en' => ['required', 'string', 'max:120'],
-            'slug' => ['nullable', 'string', 'max:80', 'unique:skill_categories,slug'],
+            'slug' => ['required', 'string', 'max:80', 'unique:skill_categories,slug'],
             'sort_order' => ['integer', 'min:0'],
             'is_active' => ['boolean'],
         ]);
 
-        $validated['slug'] = $validated['slug'] ? Str::slug($validated['slug']) : Str::slug($validated['name_en']);
         SkillCategory::create($validated);
 
         return back()->with('success', 'Kategori keahlian berhasil ditambahkan.');
@@ -44,6 +58,8 @@ class SkillController extends Controller
 
     public function updateCategory(Request $request, SkillCategory $category): RedirectResponse
     {
+        $request->merge(['slug' => Str::slug((string) $request->input('slug', ''))]);
+
         $validated = $request->validate([
             'name_id' => ['required', 'string', 'max:120'],
             'name_en' => ['required', 'string', 'max:120'],

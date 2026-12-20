@@ -217,33 +217,38 @@ function TranslationRow({
                 e.preventDefault();
                 form.put(`/admin/translations/${item.id}`, { preserveScroll: true });
             }}
-            className="grid grid-cols-1 gap-2 border-t pt-3 sm:grid-cols-12"
+            className="space-y-2 border-t pt-3"
             style={{ borderColor: 'var(--border-subtle)' }}
         >
-            <span className="font-mono text-xs self-center sm:col-span-2" style={{ color: 'var(--accent)' }}>
-                {item.group}.{item.key}
-            </span>
-            <input
-                type="text"
-                value={form.data.text_id}
-                onChange={(e) => form.setData('text_id', e.target.value)}
-                className="min-h-9 rounded-lg border px-2.5 text-xs sm:col-span-4"
-                style={inputStyle}
-            />
-            <input
-                type="text"
-                value={form.data.text_en}
-                onChange={(e) => form.setData('text_en', e.target.value)}
-                className="min-h-9 rounded-lg border px-2.5 text-xs sm:col-span-4"
-                style={inputStyle}
-            />
-            <button
-                type="submit"
-                className="min-h-9 rounded-lg px-3 text-xs font-semibold sm:col-span-2"
-                style={{ backgroundColor: 'var(--bg-panel)' }}
-            >
-                Save
-            </button>
+            <FormErrorsAlert errors={form.errors} />
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-12">
+                <span className="font-mono text-xs self-center sm:col-span-2" style={{ color: 'var(--accent)' }}>
+                    {item.group}.{item.key}
+                </span>
+                <input
+                    type="text"
+                    required
+                    value={form.data.text_id}
+                    onChange={(e) => form.setData('text_id', e.target.value)}
+                    className="min-h-9 rounded-lg border px-2.5 text-xs sm:col-span-4"
+                    style={inputStyle}
+                />
+                <input
+                    type="text"
+                    required
+                    value={form.data.text_en}
+                    onChange={(e) => form.setData('text_en', e.target.value)}
+                    className="min-h-9 rounded-lg border px-2.5 text-xs sm:col-span-4"
+                    style={inputStyle}
+                />
+                <button
+                    type="submit"
+                    className="min-h-9 rounded-lg px-3 text-xs font-semibold sm:col-span-2"
+                    style={{ backgroundColor: 'var(--bg-panel)' }}
+                >
+                    Save
+                </button>
+            </div>
         </form>
     );
 }
@@ -268,33 +273,38 @@ function DevaDialogueRow({
                 e.preventDefault();
                 form.put(`/admin/deva-dialogues/${item.id}`, { preserveScroll: true });
             }}
-            className="grid grid-cols-1 gap-2 border-t pt-3 sm:grid-cols-12"
+            className="space-y-2 border-t pt-3"
             style={{ borderColor: 'var(--border-subtle)' }}
         >
-            <span className="font-mono text-xs self-center sm:col-span-2" style={{ color: 'var(--accent)' }}>
-                {item.context}
-            </span>
-            <input
-                type="text"
-                value={form.data.text_id}
-                onChange={(e) => form.setData('text_id', e.target.value)}
-                className="min-h-9 rounded-lg border px-2.5 text-xs sm:col-span-4"
-                style={inputStyle}
-            />
-            <input
-                type="text"
-                value={form.data.text_en}
-                onChange={(e) => form.setData('text_en', e.target.value)}
-                className="min-h-9 rounded-lg border px-2.5 text-xs sm:col-span-4"
-                style={inputStyle}
-            />
-            <button
-                type="submit"
-                className="min-h-9 rounded-lg px-3 text-xs font-semibold sm:col-span-2"
-                style={{ backgroundColor: 'var(--bg-panel)' }}
-            >
-                Update
-            </button>
+            <FormErrorsAlert errors={form.errors} />
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-12">
+                <span className="font-mono text-xs self-center sm:col-span-2" style={{ color: 'var(--accent)' }}>
+                    {item.context}
+                </span>
+                <input
+                    type="text"
+                    required
+                    value={form.data.text_id}
+                    onChange={(e) => form.setData('text_id', e.target.value)}
+                    className="min-h-9 rounded-lg border px-2.5 text-xs sm:col-span-4"
+                    style={inputStyle}
+                />
+                <input
+                    type="text"
+                    required
+                    value={form.data.text_en}
+                    onChange={(e) => form.setData('text_en', e.target.value)}
+                    className="min-h-9 rounded-lg border px-2.5 text-xs sm:col-span-4"
+                    style={inputStyle}
+                />
+                <button
+                    type="submit"
+                    className="min-h-9 rounded-lg px-3 text-xs font-semibold sm:col-span-2"
+                    style={{ backgroundColor: 'var(--bg-panel)' }}
+                >
+                    Update
+                </button>
+            </div>
         </form>
     );
 }

@@ -10,6 +10,7 @@ export default function AdminCertificates({ certificates }: { certificates: Cert
     const { locale } = useLocale();
     const isEn = locale === 'en';
     const [editingId, setEditingId] = useState<number | null>(null);
+    const [fileInputKey, setFileInputKey] = useState(0);
 
     const form = useForm({
         title_id: '',
@@ -28,6 +29,7 @@ export default function AdminCertificates({ certificates }: { certificates: Cert
 
     const startEdit = (c: CertificateRecord) => {
         setEditingId(c.id);
+        setFileInputKey((k) => k + 1);
         form.setData({
             title_id: c.title_id,
             title_en: c.title_en,
@@ -42,6 +44,7 @@ export default function AdminCertificates({ certificates }: { certificates: Cert
             is_published: c.is_published,
             image_file: null,
         });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
     const handleSubmit = (e: React.FormEvent) => {
@@ -51,6 +54,7 @@ export default function AdminCertificates({ certificates }: { certificates: Cert
             forceFormData: true,
             onSuccess: () => {
                 setEditingId(null);
+                setFileInputKey((k) => k + 1);
                 form.reset();
             },
         });
@@ -165,12 +169,22 @@ export default function AdminCertificates({ certificates }: { certificates: Cert
                             style={inputStyle}
                         />
                         <input
+                            key={`cert-file-${fileInputKey}`}
                             type="file"
                             accept="image/png,image/jpeg,image/webp"
                             onChange={(e) => form.setData('image_file', e.target.files?.[0] ?? null)}
                             className="text-xs"
                         />
                     </div>
+
+                    <label className="flex items-center gap-2 text-xs">
+                        <input
+                            type="checkbox"
+                            checked={form.data.is_published}
+                            onChange={(e) => form.setData('is_published', e.target.checked)}
+                        />
+                        <span>Published</span>
+                    </label>
 
                     <div className="flex gap-3">
                         <button

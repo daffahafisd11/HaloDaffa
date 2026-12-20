@@ -20,8 +20,17 @@ export default function ProjectDetail({
     const [lightbox, setLightbox] = useState<{ src: string; alt: string; caption?: string } | null>(null);
 
     const title = pick(project.title_id, project.title_en);
-    const objectives = (locale === 'en' ? project.objectives_en : project.objectives_id) ?? [];
-    const features = (locale === 'en' ? project.features_en : project.features_id) ?? [];
+    const problemText = pick(project.problem_statement_id, project.problem_statement_en).trim();
+    const architectureText = pick(project.architecture_overview_id, project.architecture_overview_en).trim();
+    const databaseText = pick(project.database_overview_id, project.database_overview_en).trim();
+    const challengesText = pick(project.challenges_id, project.challenges_en).trim();
+    const solutionsText = pick(project.solutions_id, project.solutions_en).trim();
+    const objectives = ((locale === 'en' ? project.objectives_en : project.objectives_id) ?? [])
+        .map((item) => item.trim())
+        .filter(Boolean);
+    const features = ((locale === 'en' ? project.features_en : project.features_id) ?? [])
+        .map((item) => item.trim())
+        .filter(Boolean);
     const d = dict.projects.detail;
 
     return (
@@ -97,93 +106,115 @@ export default function ProjectDetail({
                         </section>
 
                         {/* 3. Problem */}
-                        <section className="border-t pt-8" style={{ borderColor: 'var(--border-subtle)' }}>
-                            <h2 className="text-lg font-bold" style={{ color: 'var(--text-primary)' }}>
-                                {d.problem}
-                            </h2>
-                            <p className="mt-2.5 text-sm leading-relaxed sm:text-base" style={{ color: 'var(--text-secondary)' }}>
-                                {pick(project.problem_statement_id, project.problem_statement_en)}
-                            </p>
-                        </section>
+                        {problemText && (
+                            <section className="border-t pt-8" style={{ borderColor: 'var(--border-subtle)' }}>
+                                <h2 className="text-lg font-bold" style={{ color: 'var(--text-primary)' }}>
+                                    {d.problem}
+                                </h2>
+                                <p className="mt-2.5 text-sm leading-relaxed sm:text-base" style={{ color: 'var(--text-secondary)' }}>
+                                    {problemText}
+                                </p>
+                            </section>
+                        )}
 
                         {/* 4. Objectives & 5. Key Features */}
-                        <section className="grid grid-cols-1 gap-8 border-t pt-8 sm:grid-cols-2" style={{ borderColor: 'var(--border-subtle)' }}>
-                            <div>
-                                <h2 className="text-lg font-bold" style={{ color: 'var(--text-primary)' }}>
-                                    {d.objectives}
-                                </h2>
-                                <ul className="mt-3 space-y-2 text-sm" style={{ color: 'var(--text-secondary)' }}>
-                                    {objectives.map((obj) => (
-                                        <li key={obj} className="flex items-start gap-2">
-                                            <span className="font-mono" style={{ color: 'var(--accent)' }} aria-hidden="true">
-                                                +
-                                            </span>
-                                            <span>{obj}</span>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
+                        {(objectives.length > 0 || features.length > 0) && (
+                            <section
+                                className={`grid grid-cols-1 gap-8 border-t pt-8 ${
+                                    objectives.length > 0 && features.length > 0 ? 'sm:grid-cols-2' : ''
+                                }`}
+                                style={{ borderColor: 'var(--border-subtle)' }}
+                            >
+                                {objectives.length > 0 && (
+                                    <div>
+                                        <h2 className="text-lg font-bold" style={{ color: 'var(--text-primary)' }}>
+                                            {d.objectives}
+                                        </h2>
+                                        <ul className="mt-3 space-y-2 text-sm" style={{ color: 'var(--text-secondary)' }}>
+                                            {objectives.map((obj, idx) => (
+                                                <li key={`${idx}-${obj}`} className="flex items-start gap-2">
+                                                    <span className="font-mono" style={{ color: 'var(--accent)' }} aria-hidden="true">
+                                                        +
+                                                    </span>
+                                                    <span>{obj}</span>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                )}
 
-                            <div>
-                                <h2 className="text-lg font-bold" style={{ color: 'var(--text-primary)' }}>
-                                    {d.features}
-                                </h2>
-                                <ul className="mt-3 space-y-2 text-sm" style={{ color: 'var(--text-secondary)' }}>
-                                    {features.map((feat) => (
-                                        <li key={feat} className="flex items-start gap-2">
-                                            <span className="font-mono" style={{ color: 'var(--accent)' }} aria-hidden="true">
-                                                &gt;
-                                            </span>
-                                            <span>{feat}</span>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
-                        </section>
+                                {features.length > 0 && (
+                                    <div>
+                                        <h2 className="text-lg font-bold" style={{ color: 'var(--text-primary)' }}>
+                                            {d.features}
+                                        </h2>
+                                        <ul className="mt-3 space-y-2 text-sm" style={{ color: 'var(--text-secondary)' }}>
+                                            {features.map((feat, idx) => (
+                                                <li key={`${idx}-${feat}`} className="flex items-start gap-2">
+                                                    <span className="font-mono" style={{ color: 'var(--accent)' }} aria-hidden="true">
+                                                        &gt;
+                                                    </span>
+                                                    <span>{feat}</span>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                )}
+                            </section>
+                        )}
 
                         {/* 6. Technical Architecture & 7. Database Overview */}
-                        <section className="space-y-6 border-t pt-8" style={{ borderColor: 'var(--border-subtle)' }}>
-                            <div>
-                                <h2 className="text-lg font-bold" style={{ color: 'var(--text-primary)' }}>
-                                    {d.architecture}
-                                </h2>
-                                <p className="mt-2 text-sm leading-relaxed sm:text-base" style={{ color: 'var(--text-secondary)' }}>
-                                    {pick(project.architecture_overview_id, project.architecture_overview_en)}
-                                </p>
-                            </div>
+                        {(architectureText || databaseText) && (
+                            <section className="space-y-6 border-t pt-8" style={{ borderColor: 'var(--border-subtle)' }}>
+                                {architectureText && (
+                                    <div>
+                                        <h2 className="text-lg font-bold" style={{ color: 'var(--text-primary)' }}>
+                                            {d.architecture}
+                                        </h2>
+                                        <p className="mt-2 text-sm leading-relaxed sm:text-base" style={{ color: 'var(--text-secondary)' }}>
+                                            {architectureText}
+                                        </p>
+                                    </div>
+                                )}
 
-                            {(project.database_overview_id || project.database_overview_en) && (
-                                <div>
-                                    <h2 className="text-lg font-bold" style={{ color: 'var(--text-primary)' }}>
-                                        {d.database}
-                                    </h2>
-                                    <p className="mt-2 text-sm leading-relaxed sm:text-base" style={{ color: 'var(--text-secondary)' }}>
-                                        {pick(project.database_overview_id, project.database_overview_en)}
-                                    </p>
-                                </div>
-                            )}
-                        </section>
+                                {databaseText && (
+                                    <div>
+                                        <h2 className="text-lg font-bold" style={{ color: 'var(--text-primary)' }}>
+                                            {d.database}
+                                        </h2>
+                                        <p className="mt-2 text-sm leading-relaxed sm:text-base" style={{ color: 'var(--text-secondary)' }}>
+                                            {databaseText}
+                                        </p>
+                                    </div>
+                                )}
+                            </section>
+                        )}
 
                         {/* 10. Challenges & Solutions */}
-                        {(project.challenges_id || project.solutions_id) && (
-                            <section className="grid grid-cols-1 gap-8 border-t pt-8 sm:grid-cols-2" style={{ borderColor: 'var(--border-subtle)' }}>
-                                {project.challenges_id && (
+                        {(challengesText || solutionsText) && (
+                            <section
+                                className={`grid grid-cols-1 gap-8 border-t pt-8 ${
+                                    challengesText && solutionsText ? 'sm:grid-cols-2' : ''
+                                }`}
+                                style={{ borderColor: 'var(--border-subtle)' }}
+                            >
+                                {challengesText && (
                                     <div>
                                         <h2 className="text-lg font-bold" style={{ color: 'var(--text-primary)' }}>
                                             {d.challenges}
                                         </h2>
                                         <p className="mt-2 text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                                            {pick(project.challenges_id, project.challenges_en)}
+                                            {challengesText}
                                         </p>
                                     </div>
                                 )}
-                                {project.solutions_id && (
+                                {solutionsText && (
                                     <div>
                                         <h2 className="text-lg font-bold" style={{ color: 'var(--text-primary)' }}>
                                             {d.solutions}
                                         </h2>
                                         <p className="mt-2 text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                                            {pick(project.solutions_id, project.solutions_en)}
+                                            {solutionsText}
                                         </p>
                                     </div>
                                 )}

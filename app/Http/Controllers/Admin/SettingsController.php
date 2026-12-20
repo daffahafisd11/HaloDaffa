@@ -36,7 +36,8 @@ class SettingsController extends Controller
 
         DB::transaction(function () use ($validated) {
             foreach ($validated['settings'] as $item) {
-                WebsiteSetting::where('id', $item['id'])->update([
+                $setting = WebsiteSetting::find($item['id']);
+                $setting?->update([
                     'value_id' => $item['value_id'],
                     'value_en' => $item['value_en'],
                 ]);

@@ -101,13 +101,37 @@ class ProjectController extends Controller
      */
     private function validateProject(Request $request, ?Project $ignore = null): array
     {
+        $rawSlug = trim((string) $request->input('slug', ''));
+        $slugSource = $rawSlug !== '' ? $rawSlug : (string) $request->input('title_en', '');
+        $normalizedSlug = Str::slug($slugSource);
+
+        if ($rawSlug === '') {
+            if ($normalizedSlug === '') {
+                $normalizedSlug = 'project-'.Str::lower(Str::random(6));
+            }
+            $baseSlug = $normalizedSlug;
+            $suffix = 2;
+            while (
+                Project::withTrashed()
+                    ->where('slug', $normalizedSlug)
+                    ->when($ignore, fn ($q) => $q->where('id', '!=', $ignore->id))
+                    ->exists()
+            ) {
+                $normalizedSlug = "{$baseSlug}-{$suffix}";
+                $suffix++;
+            }
+        }
+
+        $request->merge(['slug' => $normalizedSlug]);
+
         $data = $request->validate([
             'title_id' => ['required', 'string', 'max:160'],
             'title_en' => ['required', 'string', 'max:160'],
             'slug' => [
-                'nullable',
+                'required',
                 'string',
                 'max:120',
+                'regex:/^[a-z0-9]+(?:-[a-z0-9]+)*$/',
                 Rule::unique('projects', 'slug')->ignore($ignore?->id),
             ],
             'category' => ['required', 'string', 'max:60'],
@@ -117,14 +141,18 @@ class ProjectController extends Controller
             'short_description_en' => ['required', 'string', 'max:1000'],
             'full_description_id' => ['required', 'string', 'max:5000'],
             'full_description_en' => ['required', 'string', 'max:5000'],
-            'problem_statement_id' => ['required', 'string', 'max:3000'],
-            'problem_statement_en' => ['required', 'string', 'max:3000'],
+            'problem_statement_id' => ['nullable', 'string', 'max:3000'],
+            'problem_statement_en' => ['nullable', 'string', 'max:3000'],
             'objectives_id' => ['nullable', 'array'],
+            'objectives_id.*' => ['nullable', 'string', 'max:500'],
             'objectives_en' => ['nullable', 'array'],
+            'objectives_en.*' => ['nullable', 'string', 'max:500'],
             'features_id' => ['nullable', 'array'],
+            'features_id.*' => ['nullable', 'string', 'max:500'],
             'features_en' => ['nullable', 'array'],
-            'architecture_overview_id' => ['required', 'string', 'max:3000'],
-            'architecture_overview_en' => ['required', 'string', 'max:3000'],
+            'features_en.*' => ['nullable', 'string', 'max:500'],
+            'architecture_overview_id' => ['nullable', 'string', 'max:3000'],
+            'architecture_overview_en' => ['nullable', 'string', 'max:3000'],
             'database_overview_id' => ['nullable', 'string', 'max:3000'],
             'database_overview_en' => ['nullable', 'string', 'max:3000'],
             'challenges_id' => ['nullable', 'string', 'max:3000'],
@@ -132,8 +160,9 @@ class ProjectController extends Controller
             'solutions_id' => ['nullable', 'string', 'max:3000'],
             'solutions_en' => ['nullable', 'string', 'max:3000'],
             'tech_stack' => ['nullable', 'array'],
-            'repository_url' => ['nullable', 'url', 'max:255'],
-            'live_demo_url' => ['nullable', 'url', 'max:255'],
+            'tech_stack.*' => ['nullable', 'string', 'max:80'],
+            'repository_url' => ['nullable', 'url:http,https', 'max:255'],
+            'live_demo_url' => ['nullable', 'url:http,https', 'max:255'],
             'year' => ['required', 'string', 'max:16'],
             'is_featured' => ['boolean'],
             'is_published' => ['boolean'],
@@ -143,7 +172,21 @@ class ProjectController extends Controller
             'gallery_files.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
         ]);
 
-        $data['slug'] = $data['slug'] ? Str::slug($data['slug']) : Str::slug($data['title_en']);
+        // Normalize NOT NULL string & JSONB array columns so optional inputs never violate PostgreSQL constraints
+        // and cleared arrays in multipart/form-data properly reset to [].
+        $data['problem_statement_id'] = trim((string) ($data['problem_statement_id'] ?? ''));
+        $data['problem_statement_en'] = trim((string) ($data['problem_statement_en'] ?? ''));
+        $data['architecture_overview_id'] = trim((string) ($data['architecture_overview_id'] ?? ''));
+        $data['architecture_overview_en'] = trim((string) ($data['architecture_overview_en'] ?? ''));
+
+        foreach (['objectives_id', 'objectives_en', 'features_id', 'features_en', 'tech_stack'] as $arrayField) {
+            $rawItems = $data[$arrayField] ?? [];
+            $data[$arrayField] = array_values(array_filter(
+                array_map(static fn ($item) => trim((string) $item), is_array($rawItems) ? $rawItems : []),
+                static fn ($item) => $item !== ''
+            ));
+        }
+
         unset($data['gallery_files']);
 
         return $data;

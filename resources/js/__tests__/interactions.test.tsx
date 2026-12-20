@@ -6,6 +6,8 @@ import About from '@/Pages/Public/About';
 import Contact from '@/Pages/Public/Contact';
 import Games from '@/Pages/Public/Games';
 import Home from '@/Pages/Public/Home';
+import ProjectDetail from '@/Pages/Public/ProjectDetail';
+import AdminProjects from '@/Pages/Admin/Projects';
 import { setMockInertiaContext } from './setup';
 
 afterEach(() => {
@@ -146,5 +148,69 @@ describe('Games, Contact & About JSON Viewer', () => {
         expect(screen.getByText(/developerBio/i)).toBeInTheDocument();
         expect(screen.getByRole('link', { name: /Lihat Proyek/i })).toHaveAttribute('href', '/projects');
         expect(screen.getAllByRole('link', { name: /Hubungi Saya/i }).length).toBeGreaterThanOrEqual(1);
+    });
+
+    it('renders optional objectives and features inputs in AdminProjects without required constraint and hides empty optional sections on ProjectDetail', () => {
+        render(<AdminProjects projects={[]} />);
+
+        const objectivesField = screen.getByPlaceholderText(/Tulis 1 tujuan per baris \(opsional\)/i);
+        const featuresField = screen.getByPlaceholderText(/Tulis 1 fitur utama per baris \(opsional\)/i);
+        expect(objectivesField).not.toHaveAttribute('required');
+        expect(featuresField).not.toHaveAttribute('required');
+
+        fireEvent.change(objectivesField, { target: { value: 'Tujuan pertama\nTujuan kedua' } });
+        expect(objectivesField).toHaveValue('Tujuan pertama\nTujuan kedua');
+
+        cleanup();
+
+        render(
+            <AudioProvider>
+                <DevaProvider currentPathOverride="/projects/quick">
+                    <ProjectDetail
+                        seo={{ title: 'Quick', description: 'Quick', canonical: 'http://localhost/projects/quick' }}
+                        project={{
+                            id: 99,
+                            slug: 'quick',
+                            title_id: 'Proyek Minimal',
+                            title_en: 'Minimal Project',
+                            category: 'backend',
+                            status_id: 'Aktif',
+                            status_en: 'Active',
+                            short_description_id: 'Ringkas',
+                            short_description_en: 'Brief',
+                            full_description_id: 'Latar belakang proyek',
+                            full_description_en: 'Background',
+                            problem_statement_id: '',
+                            problem_statement_en: '',
+                            objectives_id: [],
+                            objectives_en: [],
+                            features_id: [],
+                            features_en: [],
+                            architecture_overview_id: '',
+                            architecture_overview_en: '',
+                            database_overview_id: null,
+                            database_overview_en: null,
+                            challenges_id: null,
+                            challenges_en: null,
+                            solutions_id: null,
+                            solutions_en: null,
+                            tech_stack: [],
+                            cover_image: null,
+                            repository_url: null,
+                            live_demo_url: null,
+                            year: '2026',
+                            is_featured: false,
+                            is_published: true,
+                            sort_order: 1,
+                        }}
+                    />
+                </DevaProvider>
+            </AudioProvider>
+        );
+
+        expect(screen.getByText('Latar belakang proyek')).toBeInTheDocument();
+        expect(screen.queryByRole('heading', { name: /Tujuan/i })).not.toBeInTheDocument();
+        expect(screen.queryByRole('heading', { name: /Fitur Utama/i })).not.toBeInTheDocument();
+        expect(screen.queryByRole('heading', { name: /Latar Masalah/i })).not.toBeInTheDocument();
     });
 });

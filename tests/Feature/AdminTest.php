@@ -260,4 +260,126 @@ class AdminTest extends TestCase
 
         $this->assertGuest();
     }
+
+    public function test_admin_can_create_and_update_project_with_optional_objectives_features_and_auto_slug(): void
+    {
+        // Create minimal project with optional fields omitted (e.g. multipart FormData omitting empty arrays)
+        $this->actingAs($this->admin)->post('/admin/projects', [
+            'title_id' => 'Proyek Cepat',
+            'title_en' => 'Quick Project',
+            'slug' => '',
+            'short_description_id' => 'Ringkas.',
+            'short_description_en' => 'Brief.',
+            'full_description_id' => 'Deskripsi lengkap.',
+            'full_description_en' => 'Full description.',
+            'category' => 'backend',
+            'status_id' => 'Aktif',
+            'status_en' => 'Active',
+            'year' => '2026',
+            'is_published' => true,
+            'is_featured' => false,
+            'sort_order' => 11,
+        ])->assertRedirect()->assertSessionHasNoErrors();
+
+        $created = Project::where('slug', 'quick-project')->firstOrFail();
+        $this->assertSame([], $created->objectives_id);
+        $this->assertSame([], $created->features_id);
+        $this->assertSame('', $created->problem_statement_id);
+
+        // Creating a second project with the same title & blank slug generates a unique suffixed slug cleanly
+        $this->actingAs($this->admin)->post('/admin/projects', [
+            'title_id' => 'Proyek Cepat 2',
+            'title_en' => 'Quick Project',
+            'slug' => '',
+            'short_description_id' => 'Ringkas 2.',
+            'short_description_en' => 'Brief 2.',
+            'full_description_id' => 'Deskripsi lengkap 2.',
+            'full_description_en' => 'Full description 2.',
+            'category' => 'backend',
+            'status_id' => 'Aktif',
+            'status_en' => 'Active',
+            'year' => '2026',
+        ])->assertRedirect()->assertSessionHasNoErrors();
+
+        $this->assertDatabaseHas('projects', ['slug' => 'quick-project-2']);
+
+        // Update with explicit objectives & features, then clear them when omitted from FormData
+        $this->actingAs($this->admin)->post("/admin/projects/{$created->id}", [
+            'title_id' => 'Proyek Cepat',
+            'title_en' => 'Quick Project',
+            'slug' => 'quick-project',
+            'short_description_id' => 'Ringkas.',
+            'short_description_en' => 'Brief.',
+            'full_description_id' => 'Deskripsi lengkap.',
+            'full_description_en' => 'Full description.',
+            'objectives_id' => ['Tujuan 1', 'Tujuan 2'],
+            'objectives_en' => ['Objective 1'],
+            'features_id' => ['Fitur Utama 1'],
+            'features_en' => ['Feature 1'],
+            'category' => 'backend',
+            'status_id' => 'Aktif',
+            'status_en' => 'Active',
+            'year' => '2026',
+        ])->assertRedirect()->assertSessionHasNoErrors();
+
+        $created->refresh();
+        $this->assertSame(['Tujuan 1', 'Tujuan 2'], $created->objectives_id);
+        $this->assertSame(['Fitur Utama 1'], $created->features_id);
+
+        // Reject unsafe javascript: URL scheme in repository_url
+        $this->actingAs($this->admin)->post("/admin/projects/{$created->id}", [
+            'title_id' => 'Proyek Cepat',
+            'title_en' => 'Quick Project',
+            'slug' => 'quick-project',
+            'short_description_id' => 'Ringkas.',
+            'short_description_en' => 'Brief.',
+            'full_description_id' => 'Deskripsi lengkap.',
+            'full_description_en' => 'Full description.',
+            'repository_url' => 'javascript:alert(1)',
+            'category' => 'backend',
+            'status_id' => 'Aktif',
+            'status_en' => 'Active',
+            'year' => '2026',
+        ])->assertSessionHasErrors('repository_url');
+
+        // Clear objectives & features back to empty
+        $this->actingAs($this->admin)->post("/admin/projects/{$created->id}", [
+            'title_id' => 'Proyek Cepat',
+            'title_en' => 'Quick Project',
+            'slug' => 'quick-project',
+            'short_description_id' => 'Ringkas.',
+            'short_description_en' => 'Brief.',
+            'full_description_id' => 'Deskripsi lengkap.',
+            'full_description_en' => 'Full description.',
+            'category' => 'backend',
+            'status_id' => 'Aktif',
+            'status_en' => 'Active',
+            'year' => '2026',
+        ])->assertRedirect()->assertSessionHasNoErrors();
+
+        $created->refresh();
+        $this->assertSame([], $created->objectives_id);
+        $this->assertSame([], $created->features_id);
+    }
+
+    public function test_admin_settings_update_flushes_cached_site_title(): void
+    {
+        $this->get('/')->assertStatus(200);
+
+        $titleSetting = \App\Models\WebsiteSetting::where('key', 'site_title')->firstOrFail();
+        $this->actingAs($this->admin)->put('/admin/settings', [
+            'settings' => [
+                [
+                    'id' => $titleSetting->id,
+                    'value_id' => 'HaloDaffa — Updated Title',
+                    'value_en' => 'HaloDaffa — Updated Title EN',
+                ],
+            ],
+        ])->assertRedirect()->assertSessionHasNoErrors();
+
+        $this->get('/')
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('site.settings.site_title.id', 'HaloDaffa — Updated Title')
+            );
+    }
 }

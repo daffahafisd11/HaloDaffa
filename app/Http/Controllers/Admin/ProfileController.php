@@ -60,6 +60,18 @@ class ProfileController extends Controller
         }
 
         unset($validated['avatar'], $validated['remove_avatar']);
+
+        // Preserve NOT NULL jsonb columns if cleared or omitted via multipart FormData
+        $rawLearning = $validated['currently_learning'] ?? [];
+        $validated['currently_learning'] = array_values(array_filter(
+            array_map(static fn ($v) => trim((string) $v), is_array($rawLearning) ? $rawLearning : []),
+            static fn ($v) => $v !== ''
+        ));
+
+        if (! array_key_exists('workstation_profile', $validated) || ! is_array($validated['workstation_profile'])) {
+            $validated['workstation_profile'] = $profile->workstation_profile ?? [];
+        }
+
         $profile->update($validated);
 
         return back()->with('success', app()->getLocale() === 'en'

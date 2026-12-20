@@ -8,6 +8,7 @@ import { ProfileRecord } from '@/types/portfolio';
 export default function AdminProfile({ profile }: { profile: ProfileRecord }) {
     const { locale } = useLocale();
     const isEn = locale === 'en';
+    const [learningText, setLearningText] = React.useState((profile.currently_learning ?? []).join('\n'));
 
     const form = useForm({
         brand_name: profile.brand_name,
@@ -38,6 +39,10 @@ export default function AdminProfile({ profile }: { profile: ProfileRecord }) {
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
+        form.transform((data) => ({
+            ...data,
+            currently_learning: learningText.split('\n').map((s) => s.trim()).filter(Boolean),
+        }));
         form.post('/admin/profile', { forceFormData: true });
     };
 
@@ -165,13 +170,8 @@ export default function AdminProfile({ profile }: { profile: ProfileRecord }) {
                         </label>
                         <textarea
                             rows={4}
-                            value={(form.data.currently_learning ?? []).join('\n')}
-                            onChange={(e) =>
-                                form.setData(
-                                    'currently_learning',
-                                    e.target.value.split('\n').map((s) => s.trim()).filter(Boolean)
-                                )
-                            }
+                            value={learningText}
+                            onChange={(e) => setLearningText(e.target.value)}
                             className="w-full rounded-lg border p-2.5 font-mono text-xs"
                             style={inputStyle}
                         />

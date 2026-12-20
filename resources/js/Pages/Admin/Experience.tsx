@@ -10,6 +10,9 @@ export default function AdminExperience({ experiences }: { experiences: Experien
     const { locale } = useLocale();
     const isEn = locale === 'en';
     const [editingId, setEditingId] = useState<number | null>(null);
+    const [respIdText, setRespIdText] = useState('');
+    const [respEnText, setRespEnText] = useState('');
+    const [techText, setTechText] = useState('');
 
     const form = useForm({
         position_id: '',
@@ -27,8 +30,19 @@ export default function AdminExperience({ experiences }: { experiences: Experien
         is_published: true,
     });
 
+    const resetAll = () => {
+        setEditingId(null);
+        setRespIdText('');
+        setRespEnText('');
+        setTechText('');
+        form.reset();
+    };
+
     const startEdit = (exp: ExperienceRecord) => {
         setEditingId(exp.id);
+        setRespIdText((exp.responsibilities_id ?? []).join('\n'));
+        setRespEnText((exp.responsibilities_en ?? []).join('\n'));
+        setTechText((exp.technologies ?? []).join(', '));
         form.setData({
             position_id: exp.position_id,
             position_en: exp.position_en,
@@ -44,19 +58,23 @@ export default function AdminExperience({ experiences }: { experiences: Experien
             sort_order: exp.sort_order,
             is_published: exp.is_published,
         });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
+        form.transform((data) => ({
+            ...data,
+            responsibilities_id: respIdText.split('\n').map((s) => s.trim()).filter(Boolean),
+            responsibilities_en: respEnText.split('\n').map((s) => s.trim()).filter(Boolean),
+            technologies: techText.split(',').map((s) => s.trim()).filter(Boolean),
+        }));
         if (editingId) {
             form.put(`/admin/experience/${editingId}`, {
-                onSuccess: () => {
-                    setEditingId(null);
-                    form.reset();
-                },
+                onSuccess: resetAll,
             });
         } else {
-            form.post('/admin/experience', { onSuccess: () => form.reset() });
+            form.post('/admin/experience', { onSuccess: resetAll });
         }
     };
 
@@ -160,29 +178,52 @@ export default function AdminExperience({ experiences }: { experiences: Experien
                             className="rounded-lg border p-2.5 text-sm"
                             style={inputStyle}
                         />
+                        <textarea
+                            rows={2}
+                            placeholder={isEn ? 'Responsibilities (ID, optional — one per line)' : 'Tanggung Jawab (ID, opsional — satu per baris)'}
+                            value={respIdText}
+                            onChange={(e) => setRespIdText(e.target.value)}
+                            className="rounded-lg border p-2.5 text-sm"
+                            style={inputStyle}
+                        />
+                        <textarea
+                            rows={2}
+                            placeholder="Responsibilities (EN, optional — one per line)"
+                            value={respEnText}
+                            onChange={(e) => setRespEnText(e.target.value)}
+                            className="rounded-lg border p-2.5 text-sm"
+                            style={inputStyle}
+                        />
                     </div>
 
                     <input
                         type="text"
-                        placeholder="Technologies (comma-separated)"
-                        value={(form.data.technologies ?? []).join(', ')}
-                        onChange={(e) =>
-                            form.setData(
-                                'technologies',
-                                e.target.value.split(',').map((s) => s.trim()).filter(Boolean)
-                            )
-                        }
+                        placeholder="Technologies (comma-separated, optional)"
+                        value={techText}
+                        onChange={(e) => setTechText(e.target.value)}
                         className="min-h-10 w-full rounded-lg border px-3 font-mono text-xs"
                         style={inputStyle}
                     />
 
-                    <button
-                        type="submit"
-                        className="min-h-10 rounded-lg px-5 text-xs font-semibold"
-                        style={{ backgroundColor: 'var(--accent-solid)', color: 'var(--accent-solid-ink)' }}
-                    >
-                        {editingId ? (isEn ? 'Update' : 'Perbarui') : isEn ? 'Save' : 'Simpan'}
-                    </button>
+                    <div className="flex gap-3">
+                        <button
+                            type="submit"
+                            className="min-h-10 rounded-lg px-5 text-xs font-semibold"
+                            style={{ backgroundColor: 'var(--accent-solid)', color: 'var(--accent-solid-ink)' }}
+                        >
+                            {editingId ? (isEn ? 'Update' : 'Perbarui') : isEn ? 'Save' : 'Simpan'}
+                        </button>
+                        {editingId && (
+                            <button
+                                type="button"
+                                onClick={resetAll}
+                                className="min-h-10 rounded-lg px-4 text-xs"
+                                style={{ backgroundColor: 'var(--bg-panel)' }}
+                            >
+                                {isEn ? 'Cancel' : 'Batal'}
+                            </button>
+                        )}
+                    </div>
                 </form>
 
                 <div className="space-y-3">

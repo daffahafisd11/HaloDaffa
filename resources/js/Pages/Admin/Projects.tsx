@@ -6,10 +6,32 @@ import { FormErrorsAlert } from '@/components/FormErrorsAlert';
 import { useLocale } from '@/hooks/useLocale';
 import { ProjectRecord } from '@/types/portfolio';
 
+const parseLines = (text: string): string[] =>
+    text
+        .split('\n')
+        .map((s) => s.trim())
+        .filter(Boolean);
+
+const parseCommaList = (text: string): string[] =>
+    text
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean);
+
 export default function AdminProjects({ projects }: { projects: ProjectRecord[] }) {
     const { locale } = useLocale();
     const isEn = locale === 'en';
     const [editingId, setEditingId] = useState<number | null>(null);
+    const [fileInputKey, setFileInputKey] = useState(0);
+
+    // Keep raw multi-line / comma-separated draft text in React state so Enter & spaces work naturally while typing
+    const [objectivesIdText, setObjectivesIdText] = useState('');
+    const [objectivesEnText, setObjectivesEnText] = useState('');
+    const [featuresIdText, setFeaturesIdText] = useState('');
+    const [featuresEnText, setFeaturesEnText] = useState('');
+    const [techStackText, setTechStackText] = useState('PHP, Laravel, PostgreSQL');
+
+    const editingProject = editingId ? projects.find((p) => p.id === editingId) ?? null : null;
 
     const form = useForm({
         title_id: '',
@@ -49,6 +71,12 @@ export default function AdminProjects({ projects }: { projects: ProjectRecord[] 
 
     const startEdit = (p: ProjectRecord) => {
         setEditingId(p.id);
+        setObjectivesIdText((p.objectives_id ?? []).join('\n'));
+        setObjectivesEnText((p.objectives_en ?? []).join('\n'));
+        setFeaturesIdText((p.features_id ?? []).join('\n'));
+        setFeaturesEnText((p.features_en ?? []).join('\n'));
+        setTechStackText((p.tech_stack ?? []).join(', '));
+        setFileInputKey((k) => k + 1);
         form.setData({
             title_id: p.title_id,
             title_en: p.title_en,
@@ -60,14 +88,14 @@ export default function AdminProjects({ projects }: { projects: ProjectRecord[] 
             short_description_en: p.short_description_en,
             full_description_id: p.full_description_id,
             full_description_en: p.full_description_en,
-            problem_statement_id: p.problem_statement_id,
-            problem_statement_en: p.problem_statement_en,
+            problem_statement_id: p.problem_statement_id ?? '',
+            problem_statement_en: p.problem_statement_en ?? '',
             objectives_id: p.objectives_id ?? [],
             objectives_en: p.objectives_en ?? [],
             features_id: p.features_id ?? [],
             features_en: p.features_en ?? [],
-            architecture_overview_id: p.architecture_overview_id,
-            architecture_overview_en: p.architecture_overview_en,
+            architecture_overview_id: p.architecture_overview_id ?? '',
+            architecture_overview_en: p.architecture_overview_en ?? '',
             database_overview_id: p.database_overview_id ?? '',
             database_overview_en: p.database_overview_en ?? '',
             challenges_id: p.challenges_id ?? '',
@@ -89,12 +117,26 @@ export default function AdminProjects({ projects }: { projects: ProjectRecord[] 
 
     const resetForm = () => {
         setEditingId(null);
+        setObjectivesIdText('');
+        setObjectivesEnText('');
+        setFeaturesIdText('');
+        setFeaturesEnText('');
+        setTechStackText('PHP, Laravel, PostgreSQL');
+        setFileInputKey((k) => k + 1);
         form.reset();
     };
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
         const url = editingId ? `/admin/projects/${editingId}` : '/admin/projects';
+        form.transform((data) => ({
+            ...data,
+            objectives_id: parseLines(objectivesIdText),
+            objectives_en: parseLines(objectivesEnText),
+            features_id: parseLines(featuresIdText),
+            features_en: parseLines(featuresEnText),
+            tech_stack: parseCommaList(techStackText),
+        }));
         form.post(url, {
             forceFormData: true,
             onSuccess: () => resetForm(),
@@ -246,8 +288,7 @@ export default function AdminProjects({ projects }: { projects: ProjectRecord[] 
                         />
                         <textarea
                             rows={2}
-                            required
-                            placeholder="Problem Statement (ID)"
+                            placeholder={isEn ? 'Problem Statement (ID, optional)' : 'Latar Masalah (ID, opsional)'}
                             value={form.data.problem_statement_id}
                             onChange={(e) => form.setData('problem_statement_id', e.target.value)}
                             className="rounded-lg border p-2.5 text-sm"
@@ -255,17 +296,67 @@ export default function AdminProjects({ projects }: { projects: ProjectRecord[] 
                         />
                         <textarea
                             rows={2}
-                            required
-                            placeholder="Problem Statement (EN)"
+                            placeholder="Problem Statement (EN, optional)"
                             value={form.data.problem_statement_en}
                             onChange={(e) => form.setData('problem_statement_en', e.target.value)}
                             className="rounded-lg border p-2.5 text-sm"
                             style={inputStyle}
                         />
+                        <div>
+                            <label className="mb-1 block text-xs font-semibold">
+                                {isEn ? 'Objectives (ID, optional — one per line)' : 'Tujuan Proyek (ID, opsional — satu per baris)'}
+                            </label>
+                            <textarea
+                                rows={3}
+                                placeholder={isEn ? 'One objective per line (optional)' : 'Tulis 1 tujuan per baris (opsional)'}
+                                value={objectivesIdText}
+                                onChange={(e) => setObjectivesIdText(e.target.value)}
+                                className="w-full rounded-lg border p-2.5 text-sm"
+                                style={inputStyle}
+                            />
+                        </div>
+                        <div>
+                            <label className="mb-1 block text-xs font-semibold">
+                                Objectives (EN, optional — one per line)
+                            </label>
+                            <textarea
+                                rows={3}
+                                placeholder="One objective per line (optional)"
+                                value={objectivesEnText}
+                                onChange={(e) => setObjectivesEnText(e.target.value)}
+                                className="w-full rounded-lg border p-2.5 text-sm"
+                                style={inputStyle}
+                            />
+                        </div>
+                        <div>
+                            <label className="mb-1 block text-xs font-semibold">
+                                {isEn ? 'Key Features (ID, optional — one per line)' : 'Fitur Utama (ID, opsional — satu per baris)'}
+                            </label>
+                            <textarea
+                                rows={3}
+                                placeholder={isEn ? 'One feature per line (optional)' : 'Tulis 1 fitur utama per baris (opsional)'}
+                                value={featuresIdText}
+                                onChange={(e) => setFeaturesIdText(e.target.value)}
+                                className="w-full rounded-lg border p-2.5 text-sm"
+                                style={inputStyle}
+                            />
+                        </div>
+                        <div>
+                            <label className="mb-1 block text-xs font-semibold">
+                                Key Features (EN, optional — one per line)
+                            </label>
+                            <textarea
+                                rows={3}
+                                placeholder="One feature per line (optional)"
+                                value={featuresEnText}
+                                onChange={(e) => setFeaturesEnText(e.target.value)}
+                                className="w-full rounded-lg border p-2.5 text-sm"
+                                style={inputStyle}
+                            />
+                        </div>
                         <textarea
                             rows={2}
-                            required
-                            placeholder="Architecture Overview (ID)"
+                            placeholder={isEn ? 'Architecture Overview (ID, optional)' : 'Arsitektur Teknis (ID, opsional)'}
                             value={form.data.architecture_overview_id}
                             onChange={(e) => form.setData('architecture_overview_id', e.target.value)}
                             className="rounded-lg border p-2.5 text-sm"
@@ -273,10 +364,57 @@ export default function AdminProjects({ projects }: { projects: ProjectRecord[] 
                         />
                         <textarea
                             rows={2}
-                            required
-                            placeholder="Architecture Overview (EN)"
+                            placeholder="Architecture Overview (EN, optional)"
                             value={form.data.architecture_overview_en}
                             onChange={(e) => form.setData('architecture_overview_en', e.target.value)}
+                            className="rounded-lg border p-2.5 text-sm"
+                            style={inputStyle}
+                        />
+                        <textarea
+                            rows={2}
+                            placeholder={isEn ? 'Database Overview (ID, optional)' : 'Ringkasan Database (ID, opsional)'}
+                            value={form.data.database_overview_id}
+                            onChange={(e) => form.setData('database_overview_id', e.target.value)}
+                            className="rounded-lg border p-2.5 text-sm"
+                            style={inputStyle}
+                        />
+                        <textarea
+                            rows={2}
+                            placeholder="Database Overview (EN, optional)"
+                            value={form.data.database_overview_en}
+                            onChange={(e) => form.setData('database_overview_en', e.target.value)}
+                            className="rounded-lg border p-2.5 text-sm"
+                            style={inputStyle}
+                        />
+                        <textarea
+                            rows={2}
+                            placeholder={isEn ? 'Challenges (ID, optional)' : 'Tantangan (ID, opsional)'}
+                            value={form.data.challenges_id}
+                            onChange={(e) => form.setData('challenges_id', e.target.value)}
+                            className="rounded-lg border p-2.5 text-sm"
+                            style={inputStyle}
+                        />
+                        <textarea
+                            rows={2}
+                            placeholder="Challenges (EN, optional)"
+                            value={form.data.challenges_en}
+                            onChange={(e) => form.setData('challenges_en', e.target.value)}
+                            className="rounded-lg border p-2.5 text-sm"
+                            style={inputStyle}
+                        />
+                        <textarea
+                            rows={2}
+                            placeholder={isEn ? 'Solutions (ID, optional)' : 'Solusi (ID, opsional)'}
+                            value={form.data.solutions_id}
+                            onChange={(e) => form.setData('solutions_id', e.target.value)}
+                            className="rounded-lg border p-2.5 text-sm"
+                            style={inputStyle}
+                        />
+                        <textarea
+                            rows={2}
+                            placeholder="Solutions (EN, optional)"
+                            value={form.data.solutions_en}
+                            onChange={(e) => form.setData('solutions_en', e.target.value)}
                             className="rounded-lg border p-2.5 text-sm"
                             style={inputStyle}
                         />
@@ -285,14 +423,9 @@ export default function AdminProjects({ projects }: { projects: ProjectRecord[] 
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                         <input
                             type="text"
-                            placeholder="Tech Stack (comma-separated)"
-                            value={(form.data.tech_stack ?? []).join(', ')}
-                            onChange={(e) =>
-                                form.setData(
-                                    'tech_stack',
-                                    e.target.value.split(',').map((s) => s.trim()).filter(Boolean)
-                                )
-                            }
+                            placeholder="Tech Stack (comma-separated, optional)"
+                            value={techStackText}
+                            onChange={(e) => setTechStackText(e.target.value)}
                             className="min-h-10 rounded-lg border px-3 text-xs font-mono"
                             style={inputStyle}
                         />
@@ -317,7 +450,16 @@ export default function AdminProjects({ projects }: { projects: ProjectRecord[] 
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                         <div>
                             <label className="mb-1 block text-xs font-semibold">Cover Image</label>
+                            {editingProject?.cover_image && (
+                                <img
+                                    src={editingProject.cover_image}
+                                    alt={editingProject.title_id}
+                                    className="mb-2 h-16 w-28 rounded-lg border object-cover"
+                                    style={{ borderColor: 'var(--border-subtle)' }}
+                                />
+                            )}
                             <input
+                                key={`cover-${fileInputKey}`}
                                 type="file"
                                 accept="image/png,image/jpeg,image/webp"
                                 onChange={(e) => form.setData('cover_file', e.target.files?.[0] ?? null)}
@@ -327,6 +469,7 @@ export default function AdminProjects({ projects }: { projects: ProjectRecord[] 
                         <div>
                             <label className="mb-1 block text-xs font-semibold">Gallery Screenshots</label>
                             <input
+                                key={`gallery-${fileInputKey}`}
                                 type="file"
                                 multiple
                                 accept="image/png,image/jpeg,image/webp"
@@ -335,6 +478,32 @@ export default function AdminProjects({ projects }: { projects: ProjectRecord[] 
                                 }
                                 className="text-xs"
                             />
+                            {editingProject?.images && editingProject.images.length > 0 && (
+                                <div className="mt-2 flex flex-wrap gap-2">
+                                    {editingProject.images.map((img) => (
+                                        <div
+                                            key={img.id}
+                                            className="flex items-center gap-2 rounded-lg border p-1.5"
+                                            style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-canvas)' }}
+                                        >
+                                            <img src={img.image_path} alt="" className="h-10 w-14 rounded object-cover" />
+                                            <button
+                                                type="button"
+                                                onClick={() => {
+                                                    if (window.confirm(isEn ? 'Remove this screenshot?' : 'Hapus screenshot ini?')) {
+                                                        router.delete(`/admin/project-images/${img.id}`, { preserveScroll: true });
+                                                    }
+                                                }}
+                                                className="rounded p-1 text-xs"
+                                                style={{ color: 'var(--status-error)' }}
+                                                aria-label="Delete screenshot"
+                                            >
+                                                <Trash2 className="h-3.5 w-3.5" />
+                                            </button>
+                                        </div>
+                                    ))}
+                                </div>
+                            )}
                         </div>
                     </div>
 

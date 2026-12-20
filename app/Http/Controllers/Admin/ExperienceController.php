@@ -20,21 +20,7 @@ class ExperienceController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
-        $validated = $request->validate([
-            'position_id' => ['required', 'string', 'max:160'],
-            'position_en' => ['required', 'string', 'max:160'],
-            'organization' => ['required', 'string', 'max:160'],
-            'start_date' => ['required', 'string', 'max:40'],
-            'end_date' => ['nullable', 'string', 'max:40'],
-            'is_current' => ['boolean'],
-            'description_id' => ['required', 'string', 'max:2000'],
-            'description_en' => ['required', 'string', 'max:2000'],
-            'responsibilities_id' => ['nullable', 'array'],
-            'responsibilities_en' => ['nullable', 'array'],
-            'technologies' => ['nullable', 'array'],
-            'sort_order' => ['integer', 'min:0'],
-            'is_published' => ['boolean'],
-        ]);
+        $validated = $this->validateExperience($request);
 
         Experience::create($validated);
 
@@ -42,6 +28,18 @@ class ExperienceController extends Controller
     }
 
     public function update(Request $request, Experience $experience): RedirectResponse
+    {
+        $validated = $this->validateExperience($request);
+
+        $experience->update($validated);
+
+        return back()->with('success', 'Pengalaman berhasil diperbarui.');
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function validateExperience(Request $request): array
     {
         $validated = $request->validate([
             'position_id' => ['required', 'string', 'max:160'],
@@ -53,15 +51,24 @@ class ExperienceController extends Controller
             'description_id' => ['required', 'string', 'max:2000'],
             'description_en' => ['required', 'string', 'max:2000'],
             'responsibilities_id' => ['nullable', 'array'],
+            'responsibilities_id.*' => ['nullable', 'string', 'max:500'],
             'responsibilities_en' => ['nullable', 'array'],
+            'responsibilities_en.*' => ['nullable', 'string', 'max:500'],
             'technologies' => ['nullable', 'array'],
+            'technologies.*' => ['nullable', 'string', 'max:80'],
             'sort_order' => ['integer', 'min:0'],
             'is_published' => ['boolean'],
         ]);
 
-        $experience->update($validated);
+        foreach (['responsibilities_id', 'responsibilities_en', 'technologies'] as $field) {
+            $raw = $validated[$field] ?? [];
+            $validated[$field] = array_values(array_filter(
+                array_map(static fn ($v) => trim((string) $v), is_array($raw) ? $raw : []),
+                static fn ($v) => $v !== ''
+            ));
+        }
 
-        return back()->with('success', 'Pengalaman berhasil diperbarui.');
+        return $validated;
     }
 
     public function destroy(Experience $experience): RedirectResponse
