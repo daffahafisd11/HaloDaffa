@@ -9,9 +9,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('contact_messages', function (Blueprint $table) {
-            $table->string('status', 20)->default('unread')->after('message');
-            $table->string('ip_address', 45)->nullable()->after('status');
-            $table->timestamp('read_at')->nullable()->after('ip_address');
+            $table->string('status', 20)->default('unread');
+            $table->string('ip_address', 45)->nullable();
+            $table->timestamp('read_at')->nullable();
             $table->softDeletes();
 
             $table->index(['status', 'created_at']);
